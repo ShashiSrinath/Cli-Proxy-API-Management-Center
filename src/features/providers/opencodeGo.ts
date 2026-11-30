@@ -34,11 +34,16 @@ export const OPENCODE_GO_DEFAULT_HEADERS: Readonly<Record<string, string>> = {
  * Default models pre-filled for a new key; all are served on /chat/completions
  * (https://opencode.ai/docs/go/). The upstream /models endpoint carries no
  * context-length metadata.
+ *
+ * Models keep their plain upstream names (no alias). Several OpenCode Go accounts
+ * are usually configured side by side, and a client asking for `deepseek-v4.1-flash`
+ * must be able to land on any of them; a `opencode-go/` alias would hide a new
+ * account from requests for the plain name.
  */
 const OPENCODE_GO_MODELS: readonly string[] = ['deepseek-v4.1-flash', 'glm-5.3-flash', 'glm-5.3'];
 
 export const getOpencodeGoDefaultModels = (): ModelEntryInput[] =>
-  OPENCODE_GO_MODELS.map((name) => ({ name, alias: `${OPENCODE_GO_PROVIDER_NAME}/${name}` }));
+  OPENCODE_GO_MODELS.map((name) => ({ name }));
 
 export const getOpencodeGoDefaultHeaders = (): Record<string, string> => ({
   ...OPENCODE_GO_DEFAULT_HEADERS,

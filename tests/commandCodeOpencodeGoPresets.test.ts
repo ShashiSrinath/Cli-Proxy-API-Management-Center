@@ -102,12 +102,22 @@ describe('OpenCode Go preset provider', () => {
     });
   });
 
-  test('pre-fills the default models', () => {
+  test('pre-fills the default models under their plain names', () => {
     expect(getOpencodeGoDefaultModels()).toEqual([
-      { name: 'deepseek-v4.1-flash', alias: 'opencode-go/deepseek-v4.1-flash' },
-      { name: 'glm-5.3-flash', alias: 'opencode-go/glm-5.3-flash' },
-      { name: 'glm-5.3', alias: 'opencode-go/glm-5.3' },
+      { name: 'deepseek-v4.1-flash' },
+      { name: 'glm-5.3-flash' },
+      { name: 'glm-5.3' },
     ]);
+  });
+
+  test('persists the default models without a provider-prefixed alias', () => {
+    const models = persist('opencodeGo').models ?? [];
+    expect(models.map((model) => model.name)).toEqual([
+      'deepseek-v4.1-flash',
+      'glm-5.3-flash',
+      'glm-5.3',
+    ]);
+    expect(models.every((model) => !model.alias)).toBe(true);
   });
 
   test('writes default headers on create and keeps existing headers on update', () => {
